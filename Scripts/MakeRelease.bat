@@ -53,6 +53,13 @@ xcopy "%PACKAGE_DIR%\Resources" "%RELEASE_DIR%\Resources\" /E /Y /Q >nul
 xcopy "%PACKAGE_DIR%\Source" "%RELEASE_DIR%\Source\" /E /Y /Q >nul
 xcopy "%PACKAGE_DIR%\Binaries" "%RELEASE_DIR%\Binaries\" /E /Y /Q >nul
 
+REM Fab requires Config/ and Content/ in a code plugin package. Config carries the
+REM FilterPlugin rules; Content is empty by design but the folder must exist.
+if exist "%PACKAGE_DIR%\Config" xcopy "%PACKAGE_DIR%\Config" "%RELEASE_DIR%\Config\" /E /Y /Q >nul
+if exist "%PLUGIN_ROOT%\Config" xcopy "%PLUGIN_ROOT%\Config" "%RELEASE_DIR%\Config\" /E /Y /Q >nul
+if exist "%PLUGIN_ROOT%\Content" xcopy "%PLUGIN_ROOT%\Content" "%RELEASE_DIR%\Content\" /E /Y /Q >nul
+mkdir "%RELEASE_DIR%\Content" 2>nul
+
 REM Remove intermediate build data and debug symbols.
 if exist "%RELEASE_DIR%\Intermediate" rd /s /q "%RELEASE_DIR%\Intermediate"
 if exist "%RELEASE_DIR%\Binaries\Win64" del /q "%RELEASE_DIR%\Binaries\Win64\*.pdb" 2>nul
@@ -80,7 +87,7 @@ echo.
 echo Contents to verify before upload:
 echo   - AssetLinter.uplugin at the zip root's AssetLinter folder
 echo   - Binaries\Win64\UnrealEditor-AssetLinter.dll
-echo   - Source\ present (Fab requires source)
+echo   - Source\, Config\ and Content\ present (Fab requires all three)
 echo   - No Intermediate\, no .pdb
 
 endlocal

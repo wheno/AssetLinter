@@ -12,7 +12,7 @@
 	"SupportURL": "https://github.com/wheno/AssetLinter/issues",
 	"EngineVersion": "5.7.0",
 	"EnabledByDefault": false,
-	"CanContainContent": false,
+	"CanContainContent": true,
 	"CanContainVerse": false,
 	"IsBetaVersion": false,
 	"IsExperimentalVersion": false,
