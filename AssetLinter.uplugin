@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Asset Linter",
+	"Description": "Project-wide asset auditing for Unreal Engine. Scans content for naming violations, broken references, oversized textures and unwanted empty folders, then reports results in a filterable table with CSV export.",
+	"Category": "Editor Tools",
+	"CreatedBy": "Wheno",
+	"CreatedByURL": "https://github.com/wheno/AssetLinter",
+	"DocsURL": "https://github.com/wheno/AssetLinter/blob/main/README.md",
+	"MarketplaceURL": "",
+	"SupportURL": "https://github.com/wheno/AssetLinter/issues",
+	"EngineVersion": "5.7.0",
+	"EnabledByDefault": false,
+	"CanContainContent": false,
+	"CanContainVerse": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "AssetLinter",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	]
+}

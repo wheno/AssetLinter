@@ -1,0 +1,20 @@
+# Build outputs
+Binaries/
+Intermediate/
+Build/
+Saved/
+
+# IDE
+.vs/
+.vscode/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# Fab submission working notes — internal only, not for the public repo
+Docs/FAB_SUBMISSION.md
+Docs/STORE_DESCRIPTION.md
+Docs/SCREENSHOT_SCRIPT.md
