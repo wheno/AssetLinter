@@ -78,8 +78,8 @@ Requires UE 5.7 and Visual Studio 2022 with the Game Development with C++ worklo
 Scripts\BuildPlugin.bat
 ```
 
-Produces `Build\AssetLinter_UE5.7\` containing the compiled plugin. To support 5.4–5.6 as
-well, run the script once per engine install with the engine path as the first argument.
+Produces `Build\AssetLinter_UE5.7\` containing the compiled plugin. To build against a
+different engine install, pass its root as the first argument.
 
 Then build the upload-ready zip, which strips `Intermediate\` and `.pdb` files:
 
@@ -101,9 +101,10 @@ run it in CI.
 
 ## Engine version compatibility
 
-The plugin only uses APIs that exist in 5.4 and later, specifically
-`FTopLevelAssetPath`, `FAssetData::GetSoftObjectPath` and the ToolMenus context menu
-extension. When porting to a new engine version, check:
+**Verified on Unreal Engine 5.7 only.** The source is not known to fail on other versions,
+but nothing else has been compiled or tested, so treat 5.7 as the supported version.
+
+If you want to port it, the parts most likely to need attention are:
 
 - `AssetData.h` — tag accessors occasionally change signature
 - `IAssetRegistry.h` — referencer/dependency query signatures
